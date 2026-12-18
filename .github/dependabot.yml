@@ -30,7 +30,7 @@ updates:
       interval: monthly
 
   - package-ecosystem: gradle
-    directories: ['/android', '/capacitor/android', '/meetingpros/android', '/meetingpros/capacitor/android']
+    directories: ['/android', '/capacitor/android', '/meetingpros/android', '/meetingpros/capacitor/android', '/webview/android']
     registries: [meetinglawyers-maven]
     schedule:
       interval: monthly
