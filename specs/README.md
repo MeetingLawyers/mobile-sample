@@ -15,6 +15,10 @@ point of view. Every sample implements the same contract on its platform. Templa
 | Push notifications | [`push/`](push/spec.md) |
 | Session | [`session/`](session/spec.md) |
 
+## WebView wrapper
+
+The integrator's web page with the Web SDK in a native screen, with push: [`webview/`](webview/spec.md).
+
 ## MeetingPros wrapper
 
 Lawyers, doctors and vets behind one file per platform: [`meetingpros/`](meetingpros/spec.md).

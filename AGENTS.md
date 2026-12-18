@@ -22,6 +22,7 @@ free of anything internal.
 | `ios/` | Native iOS sample (Xcode, SPM) |
 | `android/` | Native Android sample (Gradle, Kotlin) |
 | `capacitor/` | Ionic + Capacitor sample with the copy-paste MeetingLawyers plugin |
+| `webview/` | WebView samples (iOS and Android) of the Web SDK: `MeetingLawyersWebChat` per platform |
 | `meetingpros/ios/` | MeetingPros iOS sample: `MeetingProsIntegration.swift` owns both SDKs |
 | `meetingpros/android/` | MeetingPros Android sample: `MeetingProsIntegration.kt` owns both SDKs |
 | `meetingpros/capacitor/` | MeetingPros Capacitor sample: plugin over copies of both `MeetingProsIntegration` files |
