@@ -1,0 +1,64 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
+}
+
+// Demo values live in the repo-root .env (git-ignored), see ../../.env.example.
+val dotEnv: Map<String, String> = rootProject.file("../../.env").takeIf { it.exists() }?.readLines().orEmpty()
+    .map { it.split("=", limit = 2) }
+    .filter { it.size == 2 && !it[0].trimStart().startsWith("#") }
+    .associate { (key, value) -> key.trim() to value.trim() }
+
+android {
+    namespace = "com.meetinglawyers.webview.sample"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.meetinglawyers.meetingpreview.dev"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+
+        listOf("ML_WEB_URL").forEach { key ->
+            buildConfigField("String", key, "\"${dotEnv[key].orEmpty()}\"")
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+
+    // sample dependencies
+    implementation(platform("com.google.firebase:firebase-bom:32.7.1"))
+    implementation("com.google.firebase:firebase-messaging")
+
+    // android base dependencies
+    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.appcompat:appcompat:1.8.0")
+    implementation("com.google.android.material:material:1.14.0")
+}
