@@ -57,7 +57,7 @@ kotlin {
 dependencies {
 
     // sample dependencies
-    implementation("com.meetinglawyers:sdk:2.1.16")
+    implementation("com.meetinglawyers:sdk:2.1.17")
     implementation(platform("com.google.firebase:firebase-bom:32.7.1"))
     implementation("com.google.firebase:firebase-messaging")
 
